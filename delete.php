@@ -6,8 +6,8 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     $id = (int) $_GET['id'];
 
     try {
-        $stmt = $pdo->prepare("DELETE FROM mahasiswa WHERE id = :id");
-        $stmt->execute(['id' => $id]);
+        $data = $pdo->prepare("DELETE FROM mahasiswa WHERE id = :id");
+        $data->execute(['id' => $id]);
 
         // Kembali ke halaman utama jika berhasil
         header("Location: index.php");

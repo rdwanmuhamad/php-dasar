@@ -7,8 +7,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $jurusan = $_POST['jurusan'];
 
     $sql = "INSERT INTO mahasiswa (nim, nama, jurusan) VALUES (:nim, :nama, :jurusan)";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute(['nim' => $nim, 'nama' => $nama, 'jurusan' => $jurusan]);
+    $data = $pdo->prepare($sql);
+    $data->execute(['nim' => $nim, 'nama' => $nama, 'jurusan' => $jurusan]);
 
     header("Location: index.php");
     exit;
@@ -17,15 +17,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <title>Tambah Mahasiswa</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 40px; }
-        input { display: block; margin-bottom: 15px; padding: 8px; width: 300px; }
-        button { padding: 8px 15px; background: #28a745; color: white; border: none; cursor: pointer; }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        input {
+            display: block;
+            margin-bottom: 15px;
+            padding: 8px;
+            width: 300px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
     </style>
 </head>
+
 <body>
 
     <h2>Tambah Data Mahasiswa</h2>
@@ -44,4 +62,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </form>
 
 </body>
+
 </html>

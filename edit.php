@@ -8,9 +8,9 @@ if (!$id) {
 }
 
 // Ambil data lama
-$stmt = $pdo->prepare("SELECT * FROM mahasiswa WHERE id = :id");
-$stmt->execute(['id' => $id]);
-$mhs = $stmt->fetch(PDO::FETCH_ASSOC);
+$data = $pdo->prepare("SELECT * FROM mahasiswa WHERE id = :id");
+$data->execute(['id' => $id]);
+$mhs = $data->fetch(PDO::FETCH_ASSOC);
 
 if (!$mhs) {
     die("Data tidak ditemukan!");
@@ -23,8 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $jurusan = $_POST['jurusan'];
 
     $sql = "UPDATE mahasiswa SET nim = :nim, nama = :nama, jurusan = :jurusan WHERE id = :id";
-    $stmt = $pdo->prepare($sql);
-    $stmt->execute([
+    $data = $pdo->prepare($sql);
+    $data->execute([
         'nim' => $nim,
         'nama' => $nama,
         'jurusan' => $jurusan,
