@@ -1,6 +1,7 @@
 <?php
 require 'koneksi.php';
 
+<<<<<<< HEAD
 // Pastikan parameter id ada dan berupa angka
 if (isset($_GET['id']) && is_numeric($_GET['id'])) {
     $id = (int) $_GET['id'];
@@ -19,4 +20,15 @@ if (isset($_GET['id']) && is_numeric($_GET['id'])) {
 } else {
     die("Error: ID tidak ditemukan atau tidak valid.");
 }
+=======
+$id = $_GET['id'] ?? null;
+
+if ($id) {
+    $stmt = $pdo->prepare("DELETE FROM mahasiswa WHERE id = :id");
+    $stmt->execute(['id' => $id]);
+}
+
+header("Location: index.php");
+exit;
+>>>>>>> 7e5921539ccdc7bbf814879942b6b9d518d61ac0
 ?>

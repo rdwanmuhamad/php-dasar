@@ -25,7 +25,11 @@ $mahasiswa = $koneksi->fetchAll(PDO::FETCH_ASSOC);
 <body>
 
     <h2>Daftar Mahasiswa</h2>
+<<<<<<< HEAD
     <a href="create.php" class="btn-tambah">+ Tambah Mahasiswa</a>
+=======
+    <a href="tambah.php" class="btn-tambah">+ Tambah Mahasiswa</a>
+>>>>>>> 7e5921539ccdc7bbf814879942b6b9d518d61ac0
 
     <table>
         <thead>
@@ -46,7 +50,11 @@ $mahasiswa = $koneksi->fetchAll(PDO::FETCH_ASSOC);
                 <td><?= htmlspecialchars($mhs['jurusan']); ?></td>
                 <td>
                     <a href="edit.php?id=<?= $mhs['id']; ?>" class="btn-edit">Edit</a>
+<<<<<<< HEAD
                     <a href="delete.php?id=<?= $mhs['id']; ?>" class="btn-hapus" onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
+=======
+                    <a href="hapus.php?id=<?= $mhs['id']; ?>" class="btn-hapus" onclick="return confirm('Yakin ingin menghapus data ini?')">Hapus</a>
+>>>>>>> 7e5921539ccdc7bbf814879942b6b9d518d61ac0
                 </td>
             </tr>
             <?php endforeach; ?>
